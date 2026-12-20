@@ -3,3 +3,8 @@ install/
 log/
 __pycache__/
 *.pyc
+
+# Local backups and personal shell config
+*.git.bak/
+*.bak*
+.bashrc
