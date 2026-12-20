@@ -1,10 +1,18 @@
 # ired_ws: autonomous mobile robot for a RefBox logistics field (ROS 2)
 
-ROS 2 workspace for a differential-drive mobile robot that drives itself around a competition field, finds the "machines" on the field by their ArUco markers, and reports them to a referee box (RefBox) that scores the run.
+ROS 2 workspace for a four-wheel omnidirectional mobile robot that drives itself around a competition field, finds the "machines" on the field by their ArUco markers, and reports them to a referee box (RefBox) that scores the run.
 
 Team project for the **Mobile Robot** course, Robotics and AI Engineering, KMITL. The course TA provided part of the base setup. Our team built most of the remaining parts.
 
 **Team:** Hsu Myat Noe, Hein Htet Soe, Su Sandi Linn, Pann Angel, Hsu Inzaly
+
+<p align="center">
+  <img src="docs/robot_side.jpg" alt="Side view of the robot: three round decks, four omni wheels and the front webcam" height="380">
+  &nbsp;
+  <img src="docs/robot_top.jpg" alt="Top deck of the robot with the battery holders and power wiring" height="380">
+</p>
+
+🎥 **[Demo video](https://drive.google.com/file/d/1QKQoUe1MkaiHO6KOeq8qENqYSslqU0MM/view)**
 
 ---
 
@@ -44,7 +52,7 @@ flowchart LR
 |---|---|---|
 | `ired_aruco` | ArUco detection (`aruco_detect`), robot pose → field zone and box angle (`pose_zone`), machine reports to the RefBox over MQTT with confirmation and retry (`aruco_report`) | Our team |
 | `ired_movetogoal` | Nav2 goal sending and the challenge nodes (navigation, exploration, production) | Course base, extended by our team. Exploration node and most of the navigation node written by us |
-| `ired_bringup` | Motor control over Modbus serial, forward / inverse kinematics, odometry, IMU, robot description launch | Course base, extended by our team |
+| `ired_bringup` | Motor control over Modbus serial, four-wheel omni forward / inverse kinematics (x, y and rotation), odometry, IMU, robot description launch | Course base, extended by our team |
 | `ired_msgs` | Custom messages for motor data, motor speed and IMU | Course base |
 | `ired_navigation` | Nav2 parameters, Cartographer SLAM config, map / navigation launch files | Course base |
 | `ired_rviz` | RViz, SLAM and navigation launch files | Course base |
@@ -108,6 +116,6 @@ Camera calibration files are in `.ros/camera_info/`. `aruco_detect` reads `~/.ro
 
 ## Hardware
 
-- Differential-drive mobile robot base with Modbus-controlled wheel motors and an IMU
+- Four-wheel omnidirectional base: omni wheels mounted at 45°, 135°, 225° and 315°, so the robot can move sideways and rotate while driving (holonomic). Wheel motors controlled over Modbus serial, plus an IMU
 - RPLIDAR A1 2D lidar
 - Logitech C270 HD webcam
